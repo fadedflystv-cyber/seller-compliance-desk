@@ -1,0 +1,26 @@
+# Keys and secrets: never commit these
+internal-keys/
+*.key
+*.key.json
+*.secrets
+.secrets
+.secrets/
+.env
+.env.*
+.dev.vars
+
+# Upload helpers and build output
+manifest.json
+manifest.py
+bucket*.json
+buckets.json
+big_*.txt
+split.py
+patch.py
+node_modules/
+.wrangler/
+dist/
+build/
+
+# OS files
+.DS_Store

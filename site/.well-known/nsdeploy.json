@@ -1,0 +1,17 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "seller_compliance_desk",
+      "front_man": "seller_compliance_desk",
+      "aliases": [
+        "seller_compliance_desk"
+      ],
+      "url": "seller_compliance_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

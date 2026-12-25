@@ -1,0 +1,83 @@
+{
+  "brand": "Seller Compliance Desk Assistant",
+  "networks": [
+    {
+      "name": "seller_compliance_desk",
+      "front_man": "seller_compliance_desk",
+      "hocon": "./seller_compliance_desk.network.json",
+      "description": "Ask which state sales tax economic nexus thresholds, packaging EPR programs and consumer privacy laws a reference dataset says apply to your online store.",
+      "tags": [
+        "agentified-website",
+        "e-commerce",
+        "mcp"
+      ],
+      "sample_queries": [
+        "I sold $150,000 across 300 orders to customers in other states. Which states' economic nexus thresholds does that meet?",
+        "What is California's sales tax economic nexus threshold?",
+        "Our company has $5 million in revenue and ships 12 tons of packaging. Which state packaging EPR programs does the dataset say apply?",
+        "We process data of 120,000 consumers and have $30 million in revenue. Which state privacy laws does the dataset say apply?",
+        "Can you register my store for a sales tax permit in Ohio?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://seller-compliance-desk.simulatornfl.workers.dev"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Only this site's own origin, which proxies the three MCP servers."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "seller_compliance_desk",
+    "front_man": "seller_compliance_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f3d3e"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "seller_compliance_desk",
+        "front_man": "seller_compliance_desk",
+        "aliases": [
+          "seller_compliance_desk"
+        ],
+        "url": "seller_compliance_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_desk_state",
+      "check_sales_tax_nexus",
+      "list_nexus_rules",
+      "check_packaging_epr",
+      "check_privacy_laws"
+    ]
+  }
+}

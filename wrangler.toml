@@ -1,0 +1,33 @@
+# Seller Compliance Desk Worker
+name = "seller-compliance-desk"
+main = "worker/worker.js"
+compatibility_date = "2025-06-01"
+
+[assets]
+directory = "./site"
+binding = "ASSETS"
+html_handling = "none"
+run_worker_first = true
+
+[[services]]
+binding = "NEXUS"
+service = "sales-tax-nexus-api"
+
+[[services]]
+binding = "EPR"
+service = "packaging-epr-api"
+
+[[services]]
+binding = "PRIVACY"
+service = "privacy-law-api"
+
+[[durable_objects.bindings]]
+name = "IP_RATE_LIMIT"
+class_name = "IpRateLimit"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["IpRateLimit"]
+
+# Secrets (set with: wrangler secret put NAME). Never commit their values.
+#   NEXUS_API_KEY, EPR_API_KEY, PRIVACY_API_KEY

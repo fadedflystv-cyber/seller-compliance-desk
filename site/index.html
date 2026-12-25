@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Seller Compliance Desk: an open agentic website where online sellers check US sales tax economic nexus thresholds by state, state packaging EPR programs and state consumer privacy law thresholds, answered from public reference APIs with citations.">
+    <title>Seller Compliance Desk</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <div class="notice" role="note">
+      <strong>Unofficial.</strong> Not affiliated with any government agency, xAI or Grok.
+      <strong>Not legal, tax or accounting advice.</strong> Verify every result against the cited statute and the official agency guidance.
+    </div>
+    <header>
+      <a class="brand" href="#top">Seller Compliance <span>Desk</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#nexus">Sales tax nexus</a>
+        <a href="#packaging">Packaging EPR</a>
+        <a href="#privacy">Privacy laws</a>
+        <a href="#assistant">Ask the desk</a>
+      </nav>
+    </header>
+    <main id="top">
+      <section class="intro" aria-labelledby="welcome">
+        <p class="eyebrow">For online sellers shipping across US states</p>
+        <h1 id="welcome">Which state rules<br>reach your store?</h1>
+        <p>Enter your sales figures once. The desk checks them against three public reference datasets: sales tax economic nexus thresholds for 50 states and DC, state packaging EPR (extended producer responsibility) programs, and state consumer privacy laws. Every result shows the dataset's own status labels, reasons and citations.</p>
+        <p class="intro-links">Prefer to talk it through? <a href="#assistant">Ask the desk assistant</a>, which calls the same datasets through their MCP servers.</p>
+      </section>
+
+      <section id="nexus" class="tool" aria-labelledby="nexus-heading">
+        <div class="tool-head">
+          <h2 id="nexus-heading">1. Sales tax economic nexus</h2>
+          <p>Checks whether your sales and transaction counts meet each state's remote-seller economic nexus threshold. Source: US Sales Tax Economic Nexus Thresholds API.</p>
+        </div>
+        <form id="nexus-form" class="tool-form">
+          <label for="nexus-sales">Sales into other states (USD)</label>
+          <input id="nexus-sales" name="sales" type="number" min="0" step="1" inputmode="decimal" placeholder="150000" required>
+          <label for="nexus-transactions">Transactions (optional)</label>
+          <input id="nexus-transactions" name="transactions" type="number" min="0" step="1" inputmode="numeric" placeholder="300">
+          <label for="nexus-state">State (optional, blank = all)</label>
+          <input id="nexus-state" name="state" type="text" maxlength="20" placeholder="CA or California">
+          <button type="submit">Check nexus thresholds</button>
+        </form>
+        <p id="nexus-status" class="tool-status" role="status"></p>
+        <div id="nexus-results" class="results" aria-live="polite"></div>
+      </section>
+
+      <section id="packaging" class="tool" aria-labelledby="packaging-heading">
+        <div class="tool-head">
+          <h2 id="packaging-heading">2. Packaging EPR programs</h2>
+          <p>Checks which state packaging EPR producer obligations the dataset marks as applying to a producer profile, and lists upcoming EPR dates. Source: Packaging EPR Producer Obligations &amp; Deadlines API.</p>
+        </div>
+        <form id="packaging-form" class="tool-form">
+          <label for="packaging-revenue">Annual revenue (USD, optional)</label>
+          <input id="packaging-revenue" name="revenue" type="number" min="0" step="1" inputmode="decimal" placeholder="5000000">
+          <label for="packaging-tons">Packaging placed on the market (tons, optional)</label>
+          <input id="packaging-tons" name="tons" type="number" min="0" step="0.01" inputmode="decimal" placeholder="12">
+          <label for="packaging-state">State (optional, blank = all covered)</label>
+          <input id="packaging-state" name="state" type="text" maxlength="20" placeholder="OR">
+          <button type="submit">Check packaging EPR</button>
+        </form>
+        <p id="packaging-status" class="tool-status" role="status"></p>
+        <div id="packaging-results" class="results" aria-live="polite"></div>
+      </section>
+
+      <section id="privacy" class="tool" aria-labelledby="privacy-heading">
+        <div class="tool-head">
+          <h2 id="privacy-heading">3. State consumer privacy laws</h2>
+          <p>Checks which state comprehensive consumer privacy laws the dataset marks as applying to a business profile. Source: US State Privacy Law Applicability API.</p>
+        </div>
+        <form id="privacy-form" class="tool-form">
+          <label for="privacy-revenue">Annual revenue (USD, optional)</label>
+          <input id="privacy-revenue" name="revenue" type="number" min="0" step="1" inputmode="decimal" placeholder="30000000">
+          <label for="privacy-consumers">Consumers whose data you process (optional)</label>
+          <input id="privacy-consumers" name="consumers" type="number" min="0" step="1" inputmode="numeric" placeholder="120000">
+          <label for="privacy-state">State (optional, blank = all covered)</label>
+          <input id="privacy-state" name="state" type="text" maxlength="20" placeholder="California">
+          <button type="submit">Check privacy laws</button>
+        </form>
+        <p id="privacy-status" class="tool-status" role="status"></p>
+        <div id="privacy-results" class="results" aria-live="polite"></div>
+      </section>
+
+      <noscript><p>Please enable JavaScript to run the checks and the assistant.</p></noscript>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask the Seller Compliance Desk</h2>
+        <p>Ask in plain language, for example "I sold $150,000 across 300 orders last year. Which states' economic nexus thresholds does that meet?" The assistant calls the three MCP servers through this site and answers only from their results, with citations and status labels.</p>
+        <p class="assistant-note">Your messages and the data the assistant reads go to the LLM provider you choose in the settings below. This site does not pay for model calls. Unofficial. Not legal, tax or accounting advice.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the forms above.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-tools">
+            <div data-ns-slot="agents"></div>
+            <details class="assistant-settings">
+              <summary>⚙ AI model settings</summary>
+              <div data-ns-slot="settings"></div>
+            </details>
+          </div>
+          <div data-ns-slot="chat"></div>
+        </div>
+      </section>
+
+      <section id="how" class="how" aria-labelledby="how-heading">
+        <h2 id="how-heading">How this site works as an open agentic website</h2>
+        <ul>
+          <li>The agent network is published as data: <a href="agent-manifest.json">agent-manifest.json</a> and <a href="seller_compliance_desk.network.json">seller_compliance_desk.network.json</a>.</li>
+          <li>The agents run in your browser with the open runtime in <a href="runtime/README.md">runtime/</a>, using the LLM provider and key you choose.</li>
+          <li>The agents call three hosted MCP servers: sales tax economic nexus, packaging EPR and state privacy laws. Browsers cannot call them directly because their CORS preflight does not allow the MCP protocol headers, so this site forwards MCP requests on its own origin (<code>/mcp/sales-tax-nexus</code>, <code>/mcp/packaging-epr</code>, <code>/mcp/privacy-law</code>). The proxy adds this site's API key on the server, so no key is exposed in the browser.</li>
+          <li>Other agentic websites can discover and call this site's network through its <a href="bridge/action-bridge.html">action bridge</a>.</li>
+        </ul>
+      </section>
+    </main>
+    <footer>
+      <p><strong>Unofficial.</strong> Not affiliated with any government agency, xAI or Grok. <strong>Not legal, tax or accounting advice.</strong> Results are reference data from the cited sources; verify them with the statute, the agency, or a qualified professional.</p>
+      <p>Seller Compliance Desk · An entry for the Open Agentic Web Challenge · Source on <a href="https://github.com/fadedflystv-cyber/seller-compliance-desk">GitHub</a></p>
+    </footer>
+  </body>
+</html>
